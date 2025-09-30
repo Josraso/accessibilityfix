@@ -1,0 +1,636 @@
+/**
+ * Estilos del Widget de Accesibilidad
+ * Con posiciones dinámicas FIJAS
+ */
+
+/* ============================================
+   BOTÓN FLOTANTE BASE
+   ============================================ */
+
+#accessibility-toggle {
+    position: fixed !important;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 99999;
+}
+
+#accessibility-toggle:hover {
+    background-color: #003d82;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+#accessibility-toggle:focus {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+
+#accessibility-toggle svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* ============================================
+   PANEL BASE
+   ============================================ */
+
+.accessibility-panel {
+    position: fixed !important;
+    width: 320px;
+    max-height: 80vh;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 99998;
+}
+
+.accessibility-panel[hidden] {
+    display: none !important;
+}
+
+/* ============================================
+   POSICIONES - TOP RIGHT
+   ============================================ */
+
+body[data-a11y-position="top-right"] #accessibility-toggle {
+    top: 20px !important;
+    right: 20px !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+}
+
+body[data-a11y-position="top-right"] .accessibility-panel {
+    top: 20px !important;
+    right: 90px !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+}
+
+/* ============================================
+   POSICIONES - TOP LEFT
+   ============================================ */
+
+body[data-a11y-position="top-left"] #accessibility-toggle {
+    top: 20px !important;
+    left: 20px !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: none !important;
+}
+
+body[data-a11y-position="top-left"] .accessibility-panel {
+    top: 20px !important;
+    left: 90px !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: none !important;
+}
+
+/* ============================================
+   POSICIONES - CENTER RIGHT
+   ============================================ */
+
+body[data-a11y-position="center-right"] #accessibility-toggle {
+    top: 50% !important;
+    right: 20px !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: translateY(-50%) !important;
+}
+
+body[data-a11y-position="center-right"] .accessibility-panel {
+    top: 50% !important;
+    right: 90px !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: translateY(-50%) !important;
+}
+
+/* ============================================
+   POSICIONES - CENTER LEFT
+   ============================================ */
+
+body[data-a11y-position="center-left"] #accessibility-toggle {
+    top: 50% !important;
+    left: 20px !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: translateY(-50%) !important;
+}
+
+body[data-a11y-position="center-left"] .accessibility-panel {
+    top: 50% !important;
+    left: 90px !important;
+    bottom: auto !important;
+    right: auto !important;
+    transform: translateY(-50%) !important;
+}
+
+/* ============================================
+   POSICIONES - BOTTOM RIGHT
+   ============================================ */
+
+body[data-a11y-position="bottom-right"] #accessibility-toggle {
+    bottom: 20px !important;
+    right: 20px !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+}
+
+body[data-a11y-position="bottom-right"] .accessibility-panel {
+    bottom: 90px !important;
+    right: 20px !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+}
+
+/* ============================================
+   POSICIONES - BOTTOM LEFT
+   ============================================ */
+
+body[data-a11y-position="bottom-left"] #accessibility-toggle {
+    bottom: 20px !important;
+    left: 20px !important;
+    top: auto !important;
+    right: auto !important;
+    transform: none !important;
+}
+
+body[data-a11y-position="bottom-left"] .accessibility-panel {
+    bottom: 90px !important;
+    left: 20px !important;
+    top: auto !important;
+    right: auto !important;
+    transform: none !important;
+}
+
+/* ============================================
+   HEADER DEL PANEL
+   ============================================ */
+
+.accessibility-panel-header {
+    background: #0056b3;
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accessibility-panel-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#accessibility-close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+#accessibility-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#accessibility-close:focus {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   CONTENIDO DEL PANEL
+   ============================================ */
+
+.accessibility-panel-content {
+    padding: 12px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* ============================================
+   OPCIONES
+   ============================================ */
+
+.accessibility-option {
+    width: 100%;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    text-align: left;
+    font-size: 14px;
+    color: #333;
+}
+
+.accessibility-option:hover {
+    background: #f5f5f5;
+    border-color: #0056b3;
+}
+
+.accessibility-option:focus {
+    outline: 3px solid #0056b3;
+    outline-offset: 2px;
+}
+
+.accessibility-option[aria-pressed="true"] {
+    background: #e7f3ff;
+    border-color: #0056b3;
+    font-weight: 600;
+}
+
+.accessibility-option[aria-pressed="true"]::after {
+    content: "✓";
+    margin-left: auto;
+    color: #0056b3;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.accessibility-option svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: #666;
+}
+
+.accessibility-option[aria-pressed="true"] svg {
+    color: #0056b3;
+}
+
+.accessibility-option span {
+    flex: 1;
+}
+
+/* ============================================
+   CONTROLES DE TAMAÑO DE FUENTE
+   ============================================ */
+
+.font-size-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+    background: #f5f5f5;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.font-size-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.font-size-label svg {
+    width: 20px;
+    height: 20px;
+    color: #666;
+}
+
+.font-size-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.font-size-btn {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #0056b3;
+    background: white;
+    color: #0056b3;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.font-size-btn:hover {
+    background: #0056b3;
+    color: white;
+}
+
+.font-size-btn:focus {
+    outline: 3px solid #0056b3;
+    outline-offset: 2px;
+}
+
+.font-size-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   BOTÓN RESET
+   ============================================ */
+
+.accessibility-reset {
+    width: 100%;
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.accessibility-reset:hover {
+    background: #d32f2f;
+    transform: scale(1.02);
+}
+
+.accessibility-reset:focus {
+    outline: 3px solid #f44336;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   NOTIFICACIÓN
+   ============================================ */
+
+.a11y-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #323232;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease;
+    z-index: 100000;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   EFECTOS DE ACCESIBILIDAD
+   ============================================ */
+
+body.a11y-grayscale {
+    filter: grayscale(100%);
+}
+
+body.a11y-grayscale img,
+body.a11y-grayscale video {
+    filter: grayscale(100%);
+}
+
+body.a11y-high-contrast {
+    filter: contrast(150%);
+}
+
+body.a11y-negative-contrast {
+    filter: invert(100%) hue-rotate(180deg);
+}
+
+body.a11y-negative-contrast img,
+body.a11y-negative-contrast video {
+    filter: invert(100%) hue-rotate(180deg);
+}
+
+body.a11y-light-background {
+    background-color: #ffffff !important;
+}
+
+body.a11y-light-background * {
+    background-color: transparent !important;
+}
+
+body.a11y-light-background header,
+body.a11y-light-background footer,
+body.a11y-light-background nav {
+    background-color: #f5f5f5 !important;
+}
+
+body.a11y-underline-links a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 2px !important;
+}
+
+body.a11y-readable-font,
+body.a11y-readable-font * {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: 0.5px !important;
+    line-height: 1.6 !important;
+}
+
+body.a11y-readable-font h1,
+body.a11y-readable-font h2,
+body.a11y-readable-font h3,
+body.a11y-readable-font h4,
+body.a11y-readable-font h5,
+body.a11y-readable-font h6 {
+    font-weight: 700 !important;
+}
+
+body.a11y-font-size-1 {
+    font-size: 110% !important;
+}
+
+body.a11y-font-size-2 {
+    font-size: 120% !important;
+}
+
+body.a11y-font-size-3 {
+    font-size: 130% !important;
+}
+
+body.a11y-font-size-4 {
+    font-size: 140% !important;
+}
+
+body.a11y-font-size-5 {
+    font-size: 150% !important;
+}
+
+/* ============================================
+   RESPONSIVE MÓVIL - RESPETA CONFIGURACIÓN
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Botón más pequeño pero REDONDO */
+    #accessibility-toggle {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px;
+        min-height: 50px;
+    }
+    
+    #accessibility-toggle svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    /* Panel adaptado pero respetando posición */
+    .accessibility-panel {
+        width: calc(100vw - 40px) !important;
+        max-width: 320px !important;
+        max-height: 70vh !important;
+    }
+    
+    /* TOP RIGHT - Móvil */
+    body[data-a11y-position="top-right"] #accessibility-toggle {
+        top: 15px !important;
+        right: 15px !important;
+    }
+    
+    body[data-a11y-position="top-right"] .accessibility-panel {
+        top: 75px !important;
+        right: 15px !important;
+    }
+    
+    /* TOP LEFT - Móvil */
+    body[data-a11y-position="top-left"] #accessibility-toggle {
+        top: 15px !important;
+        left: 15px !important;
+    }
+    
+    body[data-a11y-position="top-left"] .accessibility-panel {
+        top: 75px !important;
+        left: 15px !important;
+    }
+    
+    /* CENTER RIGHT - Móvil */
+    body[data-a11y-position="center-right"] #accessibility-toggle {
+        top: 50% !important;
+        right: 15px !important;
+        transform: translateY(-50%) !important;
+    }
+    
+    body[data-a11y-position="center-right"] .accessibility-panel {
+        top: 50% !important;
+        right: 15px !important;
+        transform: translateY(-50%) !important;
+    }
+    
+    /* CENTER LEFT - Móvil */
+    body[data-a11y-position="center-left"] #accessibility-toggle {
+        top: 50% !important;
+        left: 15px !important;
+        transform: translateY(-50%) !important;
+    }
+    
+    body[data-a11y-position="center-left"] .accessibility-panel {
+        top: 50% !important;
+        left: 15px !important;
+        transform: translateY(-50%) !important;
+    }
+    
+    /* BOTTOM RIGHT - Móvil */
+    body[data-a11y-position="bottom-right"] #accessibility-toggle {
+        bottom: 15px !important;
+        right: 15px !important;
+        top: auto !important;
+    }
+    
+    body[data-a11y-position="bottom-right"] .accessibility-panel {
+        bottom: 75px !important;
+        right: 15px !important;
+        top: auto !important;
+    }
+    
+    /* BOTTOM LEFT - Móvil */
+    body[data-a11y-position="bottom-left"] #accessibility-toggle {
+        bottom: 15px !important;
+        left: 15px !important;
+        top: auto !important;
+    }
+    
+    body[data-a11y-position="bottom-left"] .accessibility-panel {
+        bottom: 75px !important;
+        left: 15px !important;
+        top: auto !important;
+    }
+    
+    /* Notificaciones centradas arriba en móvil */
+    .a11y-notification {
+        left: 50% !important;
+        right: auto !important;
+        top: 10px !important;
+        transform: translateX(-50%);
+        width: calc(100vw - 40px);
+        max-width: 300px;
+    }
+}
+
+/* ============================================
+   ACCESIBILIDAD DEL WIDGET
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    #accessibility-toggle,
+    .accessibility-option,
+    .accessibility-panel,
+    .a11y-notification {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (prefers-contrast: high) {
+    #accessibility-toggle {
+        border: 2px solid currentColor;
+    }
+    
+    .accessibility-option {
+        border-width: 3px;
+    }
+}
